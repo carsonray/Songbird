@@ -1,7 +1,3 @@
-            String endpointText = String(packet.getEndpoint().toString().c_str());
-    Serial.print(endpoint.toString().c_str());
-    Serial.print(entry.first.toString().c_str());
-    if (endpoint == IStream::Endpoint{}) {
 #include <Arduino.h>
 #include "SongbirdCore.h"
 
