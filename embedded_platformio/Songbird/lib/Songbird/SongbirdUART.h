@@ -4,13 +4,13 @@
 #include <memory>
 #include <string>
 #include <Arduino.h>
-#include <HardwareSerial.h>
+#include <SoftwareSerial.h>
 #include "IStream.h"
 #include "SongbirdCore.h"
 
 class SongbirdUART: public IStream {
 public:
-    SongbirdUART(std::string name, Stream& serial);
+    SongbirdUART(std::string name, SoftwareSerial& serial);
     ~SongbirdUART();
 
     // Initialize and open the serial port
@@ -23,7 +23,8 @@ public:
 
     void write(const uint8_t* buffer, std::size_t length) override;
     
-    IStream::Endpoint getEndpoint() const override { return {}; }
+    // UART does not support dynamic remote addressing (point-to-point)
+    bool supportsRemoteWrite() const override { return false; }
 
     // Get the MinBiTCore protocol object
     std::shared_ptr<SongbirdCore> getProtocol();
@@ -33,7 +34,7 @@ public:
 
 private:
     std::shared_ptr<SongbirdCore> protocol;
-    Stream* serial;
+    SoftwareSerial* serial;
     bool open;
 };
 
